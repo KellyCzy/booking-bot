@@ -86,11 +86,26 @@ function readConfig(configPath) {
 }
 
 function buildVariables(config, attemptNo) {
+  const dates =
+    Array.isArray(config.targetDates) && config.targetDates.length > 0
+      ? config.targetDates
+      : [config.targetDate ?? ''];
+  const times =
+    Array.isArray(config.targetTimes) && config.targetTimes.length > 0
+      ? config.targetTimes
+      : [config.targetTime ?? ''];
+
+  const safeAttempt = Math.max(1, Number(attemptNo || 1));
+  const timeLen = Math.max(1, times.length);
+  const comboIndex = safeAttempt - 1;
+  const date = dates[Math.floor(comboIndex / timeLen) % Math.max(1, dates.length)] ?? '';
+  const time = times[comboIndex % timeLen] ?? '';
+
   return {
-    date: config.targetDate ?? '',
-    time: config.targetTime ?? '',
+    date,
+    time,
     partySize: String(config.partySize ?? ''),
-    attempt: String(attemptNo ?? ''),
+    attempt: String(safeAttempt),
     ...config.variables,
   };
 }
@@ -152,9 +167,31 @@ async function runStep(page, step, vars) {
       return;
     }
     case 'click': {
-      const selector = replaceTemplate(step.selector, vars);
-      if (!selector) throw new Error('click step requires selector');
-      await page.locator(selector).first().click({ timeout: timeoutMs, force: Boolean(step.force) });
+      const selectorCandidates = Array.isArray(step.selectors)
+        ? step.selectors.map((item) => replaceTemplate(item, vars)).filter(Boolean)
+        : [];
+      const singleSelector = replaceTemplate(step.selector, vars);
+      if (singleSelector) selectorCandidates.unshift(singleSelector);
+
+      if (selectorCandidates.length === 0) {
+        throw new Error('click step requires selector or selectors');
+      }
+
+      let clicked = false;
+      let lastError = null;
+      for (const selector of selectorCandidates) {
+        try {
+          await page.locator(selector).first().click({ timeout: timeoutMs, force: Boolean(step.force) });
+          clicked = true;
+          break;
+        } catch (error) {
+          lastError = error;
+        }
+      }
+
+      if (!clicked) {
+        throw new Error(`click step failed for all selectors: ${selectorCandidates.join(' | ')}; last error: ${lastError?.message}`);
+      }
       return;
     }
     case 'fill': {

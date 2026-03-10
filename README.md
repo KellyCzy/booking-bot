@@ -24,6 +24,7 @@ cp config.tock.fuhuihua.example.json config.json
 - `bookingUrl`: 福和慧预约页
 - `openAt`: 开抢时间（必须带时区，比如 `+08:00`）
 - `targetDate` / `targetTime` / `partySize`
+- 或者用 `targetDates` / `targetTimes`（数组）轮询多日期多时段
 - `attemptSteps`: 你的实际点击/填写步骤
 - `success` / `failure`: 成功或失败识别条件
 

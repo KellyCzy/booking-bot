@@ -1,0 +1,139 @@
+{
+  "bookingUrl": "https://www.exploretock.com/ltdeditionsushi",
+  "headless": false,
+  "slowMoMs": 35,
+  "timezone": "America/Los_Angeles",
+  "locale": "en-US",
+  "targetDates": [
+    "Mar 20",
+    "Mar 27"
+  ],
+  "targetTimes": [
+    "5:00 PM",
+    "5:30 PM",
+    "6:00 PM",
+    "6:30 PM",
+    "7:00 PM",
+    "7:30 PM",
+    "8:00 PM",
+    "8:30 PM",
+    "9:00 PM"
+  ],
+  "partySize": 2,
+  "openAt": "2026-03-15T11:00:00-07:00",
+  "warmupMs": 20000,
+  "reloadEachAttempt": true,
+  "navigationTimeoutMs": 28000,
+  "cloudflare": {
+    "manualSolveSeconds": 150,
+    "challengeTitleIncludes": [
+      "Just a moment",
+      "请稍候"
+    ],
+    "challengeTextIncludes": [
+      "security check",
+      "执行安全验证",
+      "verify you are human"
+    ]
+  },
+  "retry": {
+    "maxAttempts": 420,
+    "intervalMs": 850,
+    "jitterMs": 300
+  },
+  "notifications": {
+    "webhookUrl": ""
+  },
+  "variables": {
+    "firstName": "$TOCK_FIRST_NAME",
+    "lastName": "$TOCK_LAST_NAME",
+    "email": "$TOCK_EMAIL",
+    "phone": "$TOCK_PHONE"
+  },
+  "prepareSteps": [
+    {
+      "type": "waitFor",
+      "selector": "body"
+    }
+  ],
+  "beforeAttemptSteps": [
+    {
+      "type": "wait",
+      "ms": 80
+    }
+  ],
+  "attemptSteps": [
+    {
+      "type": "click",
+      "selectors": [
+        "text=Book now",
+        "button:has-text('Book now')",
+        "a:has-text('Book now')"
+      ]
+    },
+    {
+      "type": "click",
+      "selectors": [
+        "button:has-text('2 guests')",
+        "button:has-text('2 guest')",
+        "text=2 guests",
+        "text=2 guest"
+      ]
+    },
+    {
+      "type": "click",
+      "selector": "text={{date}}"
+    },
+    {
+      "type": "click",
+      "selector": "text={{time}}"
+    },
+    {
+      "type": "click",
+      "selectors": [
+        "button:has-text('Continue')",
+        "button:has-text('Next')"
+      ]
+    },
+    {
+      "type": "fill",
+      "selector": "input[name='firstName']",
+      "value": "{{firstName}}"
+    },
+    {
+      "type": "fill",
+      "selector": "input[name='lastName']",
+      "value": "{{lastName}}"
+    },
+    {
+      "type": "fill",
+      "selector": "input[name='email']",
+      "value": "{{email}}"
+    },
+    {
+      "type": "fill",
+      "selector": "input[name='phone']",
+      "value": "{{phone}}"
+    }
+  ],
+  "success": {
+    "anyTexts": [
+      "Complete reservation",
+      "Payment",
+      "Card",
+      "Review reservation"
+    ],
+    "timeoutMs": 2500,
+    "screenshotPath": "ready-to-pay-ltdedition-{{attempt}}.png"
+  },
+  "failure": {
+    "anyTexts": [
+      "No availability",
+      "Sold out",
+      "Not available",
+      "All reservations sold out"
+    ],
+    "timeoutMs": 900
+  },
+  "keepBrowserOpenAfterRun": true
+}
