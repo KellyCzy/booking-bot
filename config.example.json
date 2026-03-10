@@ -1,0 +1,126 @@
+{
+  "bookingUrl": "https://example.com/fuhuihua/reservation",
+  "headless": false,
+  "slowMoMs": 0,
+  "timezone": "Asia/Shanghai",
+  "locale": "zh-CN",
+  "targetDate": "2026-03-20",
+  "targetTime": "18:00",
+  "partySize": 2,
+  "variables": {
+    "phone": "$FUHUIHUA_PHONE",
+    "password": "$FUHUIHUA_PASSWORD"
+  },
+  "openAt": "2026-03-12T10:00:00+08:00",
+  "warmupMs": 15000,
+  "cloudflare": {
+    "manualSolveSeconds": 60,
+    "challengeTitleIncludes": [
+      "Just a moment",
+      "请稍候"
+    ],
+    "challengeTextIncludes": [
+      "security check",
+      "执行安全验证",
+      "verify you are human"
+    ]
+  },
+  "reloadEachAttempt": true,
+  "retry": {
+    "maxAttempts": 150,
+    "intervalMs": 1500,
+    "jitterMs": 500
+  },
+  "notifications": {
+    "webhookUrl": ""
+  },
+  "prepareSteps": [
+    {
+      "type": "waitFor",
+      "selector": "body"
+    }
+  ],
+  "login": {
+    "enabled": false,
+    "steps": [
+      {
+        "type": "click",
+        "selector": "text=登录"
+      },
+      {
+        "type": "fill",
+        "selector": "input[name='phone']",
+        "value": "{{phone}}"
+      },
+      {
+        "type": "fill",
+        "selector": "input[name='password']",
+        "value": "{{password}}"
+      },
+      {
+        "type": "click",
+        "selector": "button:has-text('确认登录')"
+      }
+    ],
+    "success": {
+      "anyTexts": [
+        "我的预约",
+        "退出登录"
+      ],
+      "timeoutMs": 5000
+    }
+  },
+  "beforeAttemptSteps": [
+    {
+      "type": "waitFor",
+      "selector": "body"
+    }
+  ],
+  "attemptSteps": [
+    {
+      "type": "click",
+      "selector": "button:has-text('选择日期')"
+    },
+    {
+      "type": "click",
+      "selector": "text={{date}}"
+    },
+    {
+      "type": "click",
+      "selector": "button:has-text('选择时间')"
+    },
+    {
+      "type": "click",
+      "selector": "text={{time}}"
+    },
+    {
+      "type": "select",
+      "selector": "select[name='partySize']",
+      "value": "{{partySize}}"
+    },
+    {
+      "type": "click",
+      "selector": "button:has-text('立即预约')"
+    }
+  ],
+  "success": {
+    "anyTexts": [
+      "预约成功",
+      "订单已提交"
+    ],
+    "anySelectors": [
+      "text=预约成功"
+    ],
+    "timeoutMs": 1800,
+    "screenshotPath": "success-{{date}}-{{time}}.png"
+  },
+  "failure": {
+    "anyTexts": [
+      "已订满",
+      "暂无名额",
+      "名额不足"
+    ],
+    "timeoutMs": 600
+  },
+  "keepBrowserOpenAfterRun": false
+}

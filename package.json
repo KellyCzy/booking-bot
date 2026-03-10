@@ -1,0 +1,22 @@
+{
+  "name": "fuhuihua-booking-bot",
+  "version": "0.1.0",
+  "description": "Reservation bot template for fuhuihua",
+  "scripts": {
+    "start": "node src/bot.js",
+    "codegen": "playwright codegen",
+    "codegen:tock": "playwright codegen https://www.exploretock.com/fui-hui-hua-san-francisco",
+    "check": "node --check src/bot.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "playwright": "^1.58.2"
+  }
+}

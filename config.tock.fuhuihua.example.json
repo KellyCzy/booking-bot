@@ -1,0 +1,116 @@
+{
+  "bookingUrl": "https://www.exploretock.com/fui-hui-hua-san-francisco",
+  "headless": false,
+  "slowMoMs": 40,
+  "timezone": "America/Los_Angeles",
+  "locale": "en-US",
+  "targetDate": "Mar 20",
+  "targetTime": "7:00 PM",
+  "partySize": 2,
+  "openAt": "2026-03-20T10:00:00-07:00",
+  "warmupMs": 12000,
+  "reloadEachAttempt": true,
+  "navigationTimeoutMs": 25000,
+  "cloudflare": {
+    "manualSolveSeconds": 90,
+    "challengeTitleIncludes": [
+      "Just a moment",
+      "请稍候"
+    ],
+    "challengeTextIncludes": [
+      "security check",
+      "执行安全验证",
+      "verify you are human"
+    ]
+  },
+  "retry": {
+    "maxAttempts": 200,
+    "intervalMs": 1200,
+    "jitterMs": 500
+  },
+  "notifications": {
+    "webhookUrl": ""
+  },
+  "variables": {
+    "firstName": "$TOCK_FIRST_NAME",
+    "lastName": "$TOCK_LAST_NAME",
+    "email": "$TOCK_EMAIL",
+    "phone": "$TOCK_PHONE"
+  },
+  "prepareSteps": [
+    {
+      "type": "waitFor",
+      "selector": "body"
+    }
+  ],
+  "beforeAttemptSteps": [
+    {
+      "type": "wait",
+      "ms": 150
+    }
+  ],
+  "attemptSteps": [
+    {
+      "type": "click",
+      "selector": "text=Book now"
+    },
+    {
+      "type": "waitFor",
+      "selector": "text={{date}}"
+    },
+    {
+      "type": "click",
+      "selector": "text={{date}}"
+    },
+    {
+      "type": "click",
+      "selector": "text={{time}}"
+    },
+    {
+      "type": "click",
+      "selector": "button:has-text('Continue')"
+    },
+    {
+      "type": "fill",
+      "selector": "input[name='firstName']",
+      "value": "{{firstName}}"
+    },
+    {
+      "type": "fill",
+      "selector": "input[name='lastName']",
+      "value": "{{lastName}}"
+    },
+    {
+      "type": "fill",
+      "selector": "input[name='email']",
+      "value": "{{email}}"
+    },
+    {
+      "type": "fill",
+      "selector": "input[name='phone']",
+      "value": "{{phone}}"
+    },
+    {
+      "type": "click",
+      "selector": "button:has-text('Complete reservation')"
+    }
+  ],
+  "success": {
+    "anyTexts": [
+      "Reservation confirmed",
+      "You are booked",
+      "Confirmation"
+    ],
+    "timeoutMs": 2500,
+    "screenshotPath": "success-tock-{{attempt}}.png"
+  },
+  "failure": {
+    "anyTexts": [
+      "No availability",
+      "Sold out",
+      "Not available"
+    ],
+    "timeoutMs": 700
+  },
+  "keepBrowserOpenAfterRun": false
+}
